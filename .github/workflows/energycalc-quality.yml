@@ -15,7 +15,8 @@ jobs:
           node-version: '22'
       - name: Unit tests and JavaScript syntax
         run: |
-          node --test tests/household-energy.test.mjs
+          node --test tests/household-energy.test.mjs tests/appliance-payback.test.mjs
+          node --check js/appliance-payback.mjs
           node --check js/household-energy-planner.mjs
           node --check js/calculator.js
       - name: Install Chromium for local smoke tests

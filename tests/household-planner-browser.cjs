@@ -48,6 +48,17 @@ const base = 'http://127.0.0.1:8765';
   const page=await context.newPage();
   page.on('pageerror',e=>errors.push(e.message));
   await page.route('**/*',r=>r.request().url().startsWith(base+'/')?r.continue():r.abort());
+  await page.goto(base+'/tools/appliance-replacement-payback/');
+  await page.getByRole('button',{name:'Compare options'}).click();
+  assert.equal(await page.locator('[data-out="netSaving"]').textContent(),'£169.53');
+  assert.equal(await page.locator('[data-out="payback"]').textContent(),'2.71 years');
+  await page.locator('#newPrice').fill('0');
+  assert.equal(await page.locator('[data-result]').isHidden(),true);
+  await page.getByRole('button',{name:'Compare options'}).click();
+  assert.match(await page.locator('[data-out="payback"]').textContent(),/No extra/);
+  await page.locator('#rate').fill('');
+  await page.getByRole('button',{name:'Compare options'}).click();
+  assert.equal(await page.locator('[data-error]').isVisible(),true);
   const xml=fs.readFileSync('sitemap.xml','utf8');
   const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
   for(const path of urls){
