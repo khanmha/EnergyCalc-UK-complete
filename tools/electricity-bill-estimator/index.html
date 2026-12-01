@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<!-- 1. Default consent settings -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied",
+    functionality_storage: "denied",
+    personalization_storage: "denied",
+    security_storage: "granted",
+    wait_for_update: 2000
+  });
+
+  gtag("set", "ads_data_redaction", true);
+  gtag("set", "url_passthrough", true);
+</script>
+
+<!-- 2. CookieYes cookie consent banner -->
+<script
+  id="cookieyes"
+  type="text/javascript"
+  src="https://cdn-cookieyes.com/client_data/2f6fa225e3655e7cc91df7879880acfe/script.js">
+</script>
+
+<!-- 3. Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G0NBJ3JCKV"></script>
+
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-G0NBJ3JCKV');
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Electricity Bill Estimator UK | EnergyCalc UK</title>
+  <meta name="description" content="Estimate your electricity bill for a specific billing period, including peak and off-peak consumption and daily standing charges.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="Electricity Bill Estimator UK">
+  <meta property="og:description" content="Estimate your electricity bill for a specific billing period, including peak and off-peak consumption and daily standing charges.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0d7f74">
+    <link rel="canonical" href="https://www.ukenergycalc.co.uk/tools/electricity-bill-estimator/">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  
+
+<link rel="stylesheet" href="/css/household-energy-planner.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="/">EnergyCalc UK</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/#calculators">Calculators</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main class="page energy-planner"><article class="container article">
+<div class="breadcrumb"><a href="/">Home</a> / Electricity Bill Estimator UK</div><h1 class="page-title">Electricity Bill Estimator UK</h1><p class="lead">Check the estimated consumption charges and standing charge for the same period as your electricity bill.</p>
+<section class="card content-card"><h2>Enter your electricity figures</h2><p>Enter the number of days the rates apply, the total kWh used at each rate, and the daily standing charge. For a single-rate meter, put all consumption in the standard field and enter zero off-peak kWh; you may leave its rate blank. If you have separate cumulative meter readings, subtract the previous reading from the latest for each register, provided neither has reset or rolled over. Use billed kWh, not gas meter units.</p>
+<form id="electricity-budget-form" data-kind="bill" autocomplete="off" novalidate><fieldset data-controls disabled class="plan-controls"><legend>Rates and consumption</legend><p>Starting figures are hypothetical examples, not supplier offers or current price cap rates. Replace them with rates including any applicable VAT from your own bill or quote.</p><div class="plan-grid"><label for="days">Billing period (days)<input id="days" name="days" type="number" inputmode="decimal" min="1" max="366" step="1" value="30" required></label><label for="dayKwh">Standard / peak electricity (kWh)<input id="dayKwh" name="dayKwh" type="number" inputmode="decimal" min="0" max="1000000" step="any" value="200" required></label><label for="dayRate">Standard / peak rate (p/kWh)<input id="dayRate" name="dayRate" type="number" inputmode="decimal" min="0" max="1000" step="any" value="30" required></label><label for="offKwh">Off-peak electricity (kWh)<input id="offKwh" name="offKwh" type="number" inputmode="decimal" min="0" max="1000000" step="any" value="100" required></label><label for="offRate">Off-peak rate (p/kWh)<input id="offRate" name="offRate" type="number" inputmode="decimal" min="0" max="1000" step="any" value="10" ></label><label for="standing">Standing charge (p/day)<input id="standing" name="standing" type="number" inputmode="decimal" min="0" max="1000" step="any" value="50" required></label></div><div class="plan-actions"><button class="button" type="submit">Estimate bill</button></div></fieldset><p role="alert" data-error hidden></p></form>
+<noscript><p>JavaScript is needed for interactive results. A worked example and formulas appear below.</p></noscript><p role="status" data-status></p>
+<section data-result hidden><h3>Estimated results</h3><div class="plan-results"><div>Estimated electricity charges<strong data-out="total"></strong></div><div>Energy charges<strong data-out="energy"></strong></div><div>Standard / peak charge<strong data-out="dayCost"></strong></div><div>Off-peak charge<strong data-out="offCost"></strong></div><div>Standing charge<strong data-out="fixed"></strong></div><div>Average cost per day<strong data-out="daily"></strong></div></div><p data-out="interpretation"></p><p data-out="assumptions"></p></section>
+<p class="small">This calculation runs in your browser without intentionally saving or sending the entries. See our <a href="/privacy/">privacy policy</a> for separate analytics and consent services.</p></section>
+<section class="card content-card"><h2>Worked example: a 30-day dual-rate bill</h2><p>Assume 200kWh at 30p/kWh and 100kWh at 10p/kWh. The standard consumption charge is £60 and the off-peak charge is £10. A hypothetical standing charge of 50p per day adds £15, for an estimated total of £85. These figures are illustrative, not representative of any supplier.</p><div class="formula">Energy charges = (standard kWh × standard rate + off-peak kWh × off-peak rate) ÷ 100</div><div class="formula">Standing charge = days × p/day ÷ 100</div><p>For 300kWh on a single 30p/kWh rate, the same standing charge gives £105. Use the rates shown on your bill including applicable VAT; do not add VAT again if already included.</p></section>
+<section class="card content-card"><h2>Why might my actual bill differ?</h2><p>This estimates electricity charges, not the amount payable after account balances, credits, debt, discounts, export payments or other adjustments. A direct debit may spread estimated costs across months rather than match the latest bill. If rates change during a billing period, calculate the relevant subperiods separately and sum them without counting days or consumption twice. Check whether estimated meter readings differ from actual usage.</p><p>To compare possible tariffs over a year, use our <a href="/tools/electricity-tariff-comparison/">electricity tariff comparison calculator</a>.</p></section>
+<p>See the <a href="/guides/calculation-methodology/">calculation methodology</a> and <a href="/guides/uk-electricity-unit-rate-guide/">electricity unit rate guide</a>. For individual appliance estimates, try the <a href="/tools/household-energy-planner/">household energy planner</a>.</p></article></main>
+<script type="module" src="/js/electricity-budget.mjs"></script>
+<footer class="site-footer">
+  <div class="container">
+    <strong>EnergyCalc UK</strong>
+    <div class="footer-links">
+      <a href="/about/">About</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/disclaimer/">Disclaimer</a>
+      <a href="/contact/">Contact</a>
+    </div>
+    <p>© 2026 EnergyCalc UK</p>
+    <p class="small" style="color:#cbd6e8">Estimates only. Actual electricity consumption and costs may vary.</p>
+  </div>
+</footer></body></html>

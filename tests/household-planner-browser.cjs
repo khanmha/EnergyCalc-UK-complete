@@ -59,6 +59,32 @@ const base = 'http://127.0.0.1:8765';
   await page.locator('#rate').fill('');
   await page.getByRole('button',{name:'Compare options'}).click();
   assert.equal(await page.locator('[data-error]').isVisible(),true);
+  for(const width of [320,390,768,1280]){
+   await page.setViewportSize({width,height:900});
+   await page.goto(base+'/tools/electricity-bill-estimator/');
+   await page.getByRole('button',{name:'Estimate bill'}).click();
+   assert.equal(await page.locator('[data-out="total"]').textContent(),'£85.00');
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true,'bill overflow '+width);
+   await page.locator('#offKwh').fill('0');
+   assert.equal(await page.locator('[data-result]').isHidden(),true);
+   await page.locator('#offRate').fill('');
+   await page.getByRole('button',{name:'Estimate bill'}).click();
+   assert.equal(await page.locator('[data-out="total"]').textContent(),'£75.00');
+   await page.locator('#days').fill('0');
+   await page.getByRole('button',{name:'Estimate bill'}).click();
+   assert.equal(await page.locator('[data-error]').isVisible(),true);
+   await page.goto(base+'/tools/electricity-tariff-comparison/');
+   await page.getByRole('button',{name:'Compare tariffs'}).click();
+   assert.equal(await page.locator('[data-out="saving"]').textContent(),'£47.50');
+   assert.equal(await page.locator('[data-out="threshold"]').textContent(),'32.8%');
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true,'tariff overflow '+width);
+   await page.locator('#share').fill('101');
+   assert.equal(await page.locator('[data-result]').isHidden(),true);
+   await page.getByRole('button',{name:'Compare tariffs'}).click();
+   assert.equal(await page.locator('[data-error]').isVisible(),true);
+   console.log('Bill and tariff interaction and responsive checks passed at '+width+'px');
+  }
+  await page.setViewportSize({width:390,height:844});
   const xml=fs.readFileSync('sitemap.xml','utf8');
   const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
   for(const path of urls){
