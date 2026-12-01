@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<!-- 1. Default consent settings -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied",
+    functionality_storage: "denied",
+    personalization_storage: "denied",
+    security_storage: "granted",
+    wait_for_update: 2000
+  });
+
+  gtag("set", "ads_data_redaction", true);
+  gtag("set", "url_passthrough", true);
+</script>
+
+<!-- 2. CookieYes cookie consent banner -->
+<script
+  id="cookieyes"
+  type="text/javascript"
+  src="https://cdn-cookieyes.com/client_data/2f6fa225e3655e7cc91df7879880acfe/script.js">
+</script>
+
+<!-- 3. Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G0NBJ3JCKV"></script>
+
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-G0NBJ3JCKV');
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Calculation Methodology and Editorial Standards | EnergyCalc UK</title>
+  <meta name="description" content="Understand EnergyCalc UK formulas, tariff sources, assumptions and editorial standards.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="Calculation Methodology and Editorial Standards">
+  <meta property="og:description" content="Understand EnergyCalc UK formulas, tariff sources, assumptions and editorial standards.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0d7f74">
+    <link rel="canonical" href="https://www.ukenergycalc.co.uk/guides/calculation-methodology/">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  
+
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="/">EnergyCalc UK</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/#calculators">Calculators</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main class="page"><article class="container article">
+<div class="breadcrumb"><a href="/">Home</a> / <a href="/guides/">Guides</a> / Calculation methodology</div>
+<h1 class="page-title">Calculation methodology and editorial standards</h1>
+<p class="lead">How EnergyCalc UK produces estimates, distinguishes evidence from assumptions, and handles corrections.</p>
+<section class="card content-card"><h2>What our calculators estimate</h2>
+<p>EnergyCalc UK calculates electricity consumption costs, not an appliance's measured performance. Energy use entered by the visitor is multiplied by the applicable tariff. For cycle-based appliances use kWh per cycle; for continuous operation use average watts × hours ÷ 1,000. EV charging divides the energy stored in the usable battery by charging efficiency to estimate electricity drawn from the wall.</p>
+<p>Existing weekly calculators generally use 52 weeks for annualisation; daily-use calculators use 365 days. The household planner uses 365 ÷ 7 weeks and divides annual estimates by 12 for an average month. These conventions can produce small differences. A calendar-period bill requires the actual period length and rates. We calculate using unrounded values before formatting outputs.</p>
+<p>Individual appliance calculators exclude standing charges. The <a href="/tools/household-energy-planner/">household planner</a> adds one optional daily standing charge; it does not assume the total covers unlisted appliances.</p></section>
+<section class="card content-card"><h2>Electricity bills and tariff comparisons</h2><p>The <a href="/tools/electricity-bill-estimator/">bill estimator</a> uses actual billing days, consumption per rate and one daily standing charge. The <a href="/tools/electricity-tariff-comparison/">tariff comparison</a> assumes 365 days and splits annual consumption by off-peak percentage. The break-even share is solved from equal annual costs, including both standing charges. These tools exclude credits, balances, exit fees and other account-specific adjustments.</p><h2>Sources and evidence</h2>
+<p>Tariff references come from <a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges">Ofgem's price cap unit rates and standing charges</a>. The price cap is not a universal UK tariff: region, payment method and contract affect actual rates. Northern Ireland has a separate energy market. Enter your own bill's rate, including applicable taxes as shown on the bill.</p>
+<p>For appliance efficiency and energy label context, see <a href="https://energysavingtrust.org.uk/advice/home-appliances">Energy Saving Trust's home appliance guide</a>. For a specific model use its manufacturer's documentation or a compatible, safely obtained meter reading. The example figures on our site are illustrative unless we explicitly identify a measured or manufacturer-supplied result. We do not claim to have independently laboratory-tested appliances.</p></section>
+<section class="card content-card"><h2>Reference rates and maintenance record</h2>
+<p>Reviewed on 1 December 2026: the current reference is 26.32p/kWh for October–December 2026; the announced 32.69p/kWh January–March 2027 reference is documented separately in the <a href="/guides/uk-electricity-unit-rate-guide/">unit rate guide</a>. The calculator default must be reviewed when the current period ends. Rates on individual supplier bills can differ.</p>
+<p>December 2026 development includes the household planner, replacement comparison, bill estimator, tariff comparison and appliance-specific decision examples. Their calculations use user-supplied inputs and hypothetical worked scenarios, not independently measured performance.</p>
+<h2>Editorial standards and maintenance</h2>
+<p>Our goal is to answer practical household questions with transparent calculations and usable tools. For new or revised material, check formulas against worked examples, verify factual source links, distinguish assumptions from evidence, and avoid duplicating pages merely to target different search phrases. Where a tool has limitations, explain them close to its results.</p>
+<p>When a tariff reference period ends, check the relevant source and update the default rate and affected examples together. Where old rates remain useful for historical context, label their dates clearly. Do not treat a reference rate as a forecast.</p>
+<p>We welcome corrections via the <a href="/contact/">contact page</a>. Please include the page URL, inputs used, expected result and relevant source if available. Do not send account details or other sensitive information. Corrections should be checked against the formula and source before publishing; substantive changes should be documented.</p>
+<p>Site estimates are educational and not a guarantee of future costs. See our <a href="/disclaimer/">disclaimer</a> and <a href="/privacy/">privacy policy</a>.</p></section>
+</article></main>
+<footer class="site-footer">
+  <div class="container">
+    <strong>EnergyCalc UK</strong>
+    <div class="footer-links">
+      <a href="/about/">About</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/disclaimer/">Disclaimer</a>
+      <a href="/contact/">Contact</a>
+    </div>
+    <p>© 2026 EnergyCalc UK</p>
+    <p class="small" style="color:#cbd6e8">Estimates only. Actual electricity consumption and costs may vary.</p>
+  </div>
+</footer></body></html>

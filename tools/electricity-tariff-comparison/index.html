@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<!-- 1. Default consent settings -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied",
+    functionality_storage: "denied",
+    personalization_storage: "denied",
+    security_storage: "granted",
+    wait_for_update: 2000
+  });
+
+  gtag("set", "ads_data_redaction", true);
+  gtag("set", "url_passthrough", true);
+</script>
+
+<!-- 2. CookieYes cookie consent banner -->
+<script
+  id="cookieyes"
+  type="text/javascript"
+  src="https://cdn-cookieyes.com/client_data/2f6fa225e3655e7cc91df7879880acfe/script.js">
+</script>
+
+<!-- 3. Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G0NBJ3JCKV"></script>
+
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-G0NBJ3JCKV');
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Electricity Tariff Comparison Calculator UK | EnergyCalc UK</title>
+  <meta name="description" content="Compare a flat-rate electricity tariff with a two-rate tariff including standing charges, annual costs and off-peak break-even share.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="Electricity Tariff Comparison Calculator UK">
+  <meta property="og:description" content="Compare a flat-rate electricity tariff with a two-rate tariff including standing charges, annual costs and off-peak break-even share.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0d7f74">
+    <link rel="canonical" href="https://www.ukenergycalc.co.uk/tools/electricity-tariff-comparison/">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  
+
+<link rel="stylesheet" href="/css/household-energy-planner.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="/">EnergyCalc UK</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/#calculators">Calculators</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main class="page energy-planner"><article class="container article">
+<div class="breadcrumb"><a href="/">Home</a> / Electricity Tariff Comparison Calculator UK</div><h1 class="page-title">Electricity Tariff Comparison Calculator UK</h1><p class="lead">Compare two electricity pricing structures against the same annual consumption and discover the share of usage required to break even.</p>
+<section class="card content-card"><h2>Enter your electricity figures</h2><p>Enter annual electricity consumption from your bills, then estimate the percentage of kWh that would fall inside the proposed off-peak window. Compare a single flat rate with a two-rate tariff. To compare two flat tariffs, set both of tariff B's unit rates to the same price. The calculator does not fetch supplier offers.</p>
+<form id="electricity-budget-form" data-kind="tariff" autocomplete="off" novalidate><fieldset data-controls disabled class="plan-controls"><legend>Rates and consumption</legend><p>Starting figures are hypothetical examples, not supplier offers or current price cap rates. Replace them with rates including any applicable VAT from your own bill or quote.</p><div class="plan-grid"><label for="kwh">Annual electricity consumption (kWh)<input id="kwh" name="kwh" type="number" inputmode="decimal" min="0" max="1000000" step="any" value="3000" required></label><label for="share">Electricity used in off-peak hours (%)<input id="share" name="share" type="number" inputmode="decimal" min="0" max="100" step="any" value="40" required></label><label for="flat">Tariff A flat rate (p/kWh)<input id="flat" name="flat" type="number" inputmode="decimal" min="0" max="1000" step="any" value="26" required></label><label for="fixedA">Tariff A standing charge (p/day)<input id="fixedA" name="fixedA" type="number" inputmode="decimal" min="0" max="1000" step="any" value="50" required></label><label for="peak">Tariff B peak rate (p/kWh)<input id="peak" name="peak" type="number" inputmode="decimal" min="0" max="1000" step="any" value="32" required></label><label for="off">Tariff B off-peak rate (p/kWh)<input id="off" name="off" type="number" inputmode="decimal" min="0" max="1000" step="any" value="10" required></label><label for="fixedB">Tariff B standing charge (p/day)<input id="fixedB" name="fixedB" type="number" inputmode="decimal" min="0" max="1000" step="any" value="60" required></label></div><div class="plan-actions"><button class="button" type="submit">Compare tariffs</button></div></fieldset><p role="alert" data-error hidden></p></form>
+<noscript><p>JavaScript is needed for interactive results. A worked example and formulas appear below.</p></noscript><p role="status" data-status></p>
+<section data-result hidden><h3>Estimated results</h3><div class="plan-results"><div>Tariff A annual cost<strong data-out="flatCost"></strong></div><div>Tariff B annual cost<strong data-out="dualCost"></strong></div><div>Annual saving with B<strong data-out="saving"></strong></div><div>Average monthly saving with B<strong data-out="monthly"></strong></div><div>Off-peak energy<strong data-out="offKwh"></strong></div><div>Break-even off-peak share<strong data-out="threshold"></strong></div></div><p data-out="interpretation"></p><p data-out="assumptions"></p></section>
+<p class="small">This calculation runs in your browser without intentionally saving or sending the entries. See our <a href="/privacy/">privacy policy</a> for separate analytics and consent services.</p></section>
+<section class="card content-card"><h2>Worked example: how much off-peak use is needed?</h2><p>Assume 3,000kWh per year and a 40% off-peak share. Tariff A charges 26p/kWh and 50p/day. Tariff B charges 32p/kWh in peak hours, 10p/kWh off-peak and 60p/day. All figures are hypothetical. A costs £962.50 a year; B costs £915.00, including standing charges. The estimated saving is £47.50 per year.</p><p>In this scenario, the tariffs break even at about 32.8% off-peak consumption. With less off-peak usage, B is more expensive. With more, B is cheaper. The result changes if any of the rates or standing charges change.</p><div class="formula">Annual cost (£) = annual kWh × weighted average unit rate ÷ 100 + daily standing charge × 365 ÷ 100</div><p>For a break-even point, solve for the off-peak share at which both annual costs are equal. A result outside 0–100% means there is no feasible crossing for the assumed consumption. Equal peak and off-peak prices mean the share does not change the result.</p></section>
+<section class="card content-card"><h2>Before switching tariffs</h2><p>Use the actual tariff windows and check eligibility, metering requirements, exit fees, fixed-term conditions and other charges or discounts. Those are not included in this estimate. The calculator assumes unchanged annual consumption and unit rates for 365 days; it is not a supplier quote or a price forecast. A cheap overnight rate is not automatically cheaper overall if daytime rates or standing charges are higher.</p><p>For an EV-specific worked example see our <a href="/guides/ev-charging-cost-at-home-uk/">home EV charging guide</a>. For a particular billing period use the <a href="/tools/electricity-bill-estimator/">electricity bill estimator</a>.</p></section>
+<p>See the <a href="/guides/calculation-methodology/">calculation methodology</a> and <a href="/guides/uk-electricity-unit-rate-guide/">electricity unit rate guide</a>. For individual appliance estimates, try the <a href="/tools/household-energy-planner/">household energy planner</a>.</p></article></main>
+<script type="module" src="/js/electricity-budget.mjs"></script>
+<footer class="site-footer">
+  <div class="container">
+    <strong>EnergyCalc UK</strong>
+    <div class="footer-links">
+      <a href="/about/">About</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/disclaimer/">Disclaimer</a>
+      <a href="/contact/">Contact</a>
+    </div>
+    <p>© 2026 EnergyCalc UK</p>
+    <p class="small" style="color:#cbd6e8">Estimates only. Actual electricity consumption and costs may vary.</p>
+  </div>
+</footer></body></html>

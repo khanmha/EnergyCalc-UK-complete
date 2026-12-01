@@ -1,0 +1,3 @@
+# Household planner release checks
+
+Run `node --test tests/household-energy.test.mjs`. Serve repository root over HTTP; use the planner URL. Before merge: test 320/390/768px and desktop, keyboard focus and accessible names, example load, adding/removing up to 30 rows, zero and missing values, changed inputs invalidate results, print preview, no query-string input leakage, verify actual console/network and MIME type for .mjs files, and check existing calculators. Test on live host after deployment. Check external source links and cookie consent separately. Do not request AdSense review until evidence is recorded.

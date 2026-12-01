@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<!-- 1. Default consent settings -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied",
+    functionality_storage: "denied",
+    personalization_storage: "denied",
+    security_storage: "granted",
+    wait_for_update: 2000
+  });
+
+  gtag("set", "ads_data_redaction", true);
+  gtag("set", "url_passthrough", true);
+</script>
+
+<!-- 2. CookieYes cookie consent banner -->
+<script
+  id="cookieyes"
+  type="text/javascript"
+  src="https://cdn-cookieyes.com/client_data/2f6fa225e3655e7cc91df7879880acfe/script.js">
+</script>
+
+<!-- 3. Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G0NBJ3JCKV"></script>
+
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-G0NBJ3JCKV');
+</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Household Energy Cost Planner UK | EnergyCalc UK</title>
+  <meta name="description" content="Build an appliance electricity budget, compare usage changes and estimate monthly and annual costs with an optional standing charge.">
+  <meta name="robots" content="index,follow">
+  <meta property="og:title" content="Household Energy Cost Planner UK">
+  <meta property="og:description" content="Build an appliance electricity budget, compare usage changes and estimate monthly and annual costs with an optional standing charge.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0d7f74">
+    <link rel="canonical" href="https://www.ukenergycalc.co.uk/tools/household-energy-planner/">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  
+<link rel="stylesheet" href="/css/household-energy-planner.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="/">EnergyCalc UK</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/#calculators">Calculators</a>
+      <a href="/guides/">Guides</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main class="page energy-planner"><article class="container article">
+<div class="breadcrumb"><a href="/">Home</a> / Household Energy Planner</div>
+<h1 class="page-title">Household Energy Cost Planner UK</h1>
+<p class="lead">Build an appliance-by-appliance electricity budget, compare your current routine with a planned one, and find the changes with the greatest estimated savings.</p>
+<section class="card content-card">
+<h2>Make a household electricity plan</h2>
+<p>Use the energy consumed for one load, session or other repeatable activity in kWh. If you only know average watts, multiply watts by hours and divide by 1,000. For an appliance that runs continuously, enter its measured daily kWh and seven uses per week. Avoid counting the same energy twice.</p>
+<p>Enter the unit price on your electricity bill. The standing charge is optional and added once, not to each appliance. To compare a change, enter planned energy per use or planned weekly uses; leave either blank to retain the current figure.</p>
+<p>Need an energy figure? Use our <a href="/guides/how-to-find-appliance-energy-use/">energy label and measurement guide</a> or <a href="/calculators/generic-appliance-running-cost-calculator/">watts-to-cost calculator</a>.</p>
+</section>
+<section class="card content-card" data-planner>
+<h2>Your appliance plan</h2>
+<noscript><p>JavaScript is needed for the interactive planner. The example and formulas below can be used manually.</p></noscript>
+<form autocomplete="off" novalidate>
+<fieldset class="plan-controls" data-controls disabled>
+<legend>Electricity tariff and appliance usage</legend>
+<div class="plan-grid">
+<label for="plan-rate">Unit rate (p/kWh)<input id="plan-rate" type="number" inputmode="decimal" min="0" max="1000" step="any" required></label>
+<label for="plan-standing">Standing charge (p/day, optional)<input id="plan-standing" type="number" inputmode="decimal" min="0" max="1000" step="any"><small>Leave blank to exclude it.</small></label>
+</div>
+<div class="plan-actions"><button class="button secondary" type="button" data-example>Load worked example</button><button class="button secondary" type="button" data-reset>Clear planner</button></div>
+<div data-rows></div>
+<div class="plan-actions"><button class="button secondary" type="button" data-add>Add appliance</button><button class="button" type="submit">Calculate plan</button></div>
+</fieldset>
+<p data-error role="alert" hidden></p>
+</form>
+<template><fieldset class="plan-row"><legend>Appliance</legend><div class="plan-grid">
+<label class="wide">Appliance or activity name<input type="text" maxlength="60" data-field="name" required></label>
+<label>Current energy per use (kWh)<input type="number" inputmode="decimal" min="0" max="1000" step="any" data-field="energy" required></label>
+<label>Current uses per week<input type="number" inputmode="decimal" min="0" max="10080" step="any" data-field="uses" required></label>
+<label>Planned energy per use (kWh)<input type="number" inputmode="decimal" min="0" max="1000" step="any" data-field="plannedEnergy"><small>Blank = unchanged.</small></label>
+<label>Planned uses per week<input type="number" inputmode="decimal" min="0" max="10080" step="any" data-field="plannedUses"><small>Blank = unchanged; 0 = stop this use.</small></label>
+</div><div class="plan-actions"><button class="button secondary" type="button" data-remove>Remove appliance</button></div></fieldset></template>
+<p data-status role="status" aria-live="polite"></p>
+<section data-result hidden>
+<h3>Your estimated electricity budget</h3>
+<p data-out="scope"></p><p data-out="assumptions"></p>
+<div class="plan-results">
+<div>Current annual energy<strong data-out="kwh"></strong></div>
+<div>Current annual energy cost<strong data-out="annual"></strong></div>
+<div>Current average monthly energy cost<strong data-out="monthly"></strong></div>
+<div>Planned average monthly energy cost<strong data-out="planned"></strong></div>
+<div>Estimated annual change<strong data-out="saving"></strong></div>
+<div>Standing charge<strong data-out="fixed"></strong></div>
+<div>Current monthly subtotal<strong data-out="currentTotal"></strong></div>
+<div>Planned monthly subtotal<strong data-out="plannedTotal"></strong></div>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Appliance cost comparison"><table><caption>Appliances ranked by current annual cost; negative savings mean an increase.</caption><thead><tr><th scope="col">Appliance</th><th scope="col">Current kWh/year</th><th scope="col">Current £/month</th><th scope="col">Planned £/month</th><th scope="col">Saving £/year</th></tr></thead><tbody></tbody></table></div>
+<button class="button secondary" type="button" data-print disabled>Print estimate / save as PDF</button>
+</section>
+<p class="small">The planner code calculates locally in your browser. It does not save your entries or send them to a calculation service. Do not put personal information in appliance names. The website's separate analytics and consent services are described in our <a href="/privacy/">privacy policy</a>. Refreshing the page clears the plan.</p>
+</section>
+<section class="card content-card"><h2>Worked example: compare three household activities</h2>
+<p>These are hypothetical values, not tested appliance readings. At 26.32p/kWh, a washing machine using 0.8kWh four times a week uses 3.2kWh/week. A dryer using 2.5kWh three times uses 7.5kWh/week, and a heater session using 2kWh fourteen times uses 28kWh/week. Combined consumption is 38.7kWh/week, equivalent to approximately 2,018kWh over a 365-day year.</p>
+<p>Changing the washer to three loads, dryer energy to 1.2kWh per load, and heater to ten sessions would reduce the modelled total to 26kWh/week. The difference of 12.7kWh/week corresponds to about 662kWh/year, or £174/year at an unchanged rate. A standing charge stays the same in both scenarios. Only make changes that meet your household's needs and safety requirements.</p>
+<p>The reference 26.32p/kWh is for October–December 2026; it is not a prediction of the rate across the next year. Enter your actual tariff, and update it when it changes.</p>
+</section>
+<section class="card content-card"><h2>How to interpret your result</h2>
+<div class="formula">Annual kWh = energy per use × weekly uses × 365 ÷ 7</div>
+<div class="formula">Annual energy cost (£) = annual kWh × unit rate (p/kWh) ÷ 100</div>
+<div class="formula">Annual standing charge (£) = p/day × 365 ÷ 100</div>
+<p>Monthly amounts are annual totals divided by 12. A subtotal is not a complete bill unless all electricity use and applicable charges are included. Gas, credits, debt, export payments and other adjustments are excluded. The tool uses one flat rate; for time-of-use tariffs, calculate consumption in each price window separately.</p>
+<p>Prioritise large costs that you can realistically change. For any proposed replacement, compare purchase price, expected lifespan and comparable energy figures; savings alone do not justify buying a new appliance.</p>
+<p>Sources and further reading: <a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges">Ofgem unit rates and standing charges</a>; <a href="https://energysavingtrust.org.uk/advice/home-appliances">Energy Saving Trust appliance energy ratings</a>; <a href="/guides/calculation-methodology/">our calculation methodology</a>.</p>
+</section></article></main>
+<script type="module" src="/js/household-energy-planner.mjs"></script>
+<footer class="site-footer">
+  <div class="container">
+    <strong>EnergyCalc UK</strong>
+    <div class="footer-links">
+      <a href="/about/">About</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/disclaimer/">Disclaimer</a>
+      <a href="/contact/">Contact</a>
+    </div>
+    <p>© 2026 EnergyCalc UK</p>
+    <p class="small" style="color:#cbd6e8">Estimates only. Actual electricity consumption and costs may vary.</p>
+  </div>
+</footer></body></html>

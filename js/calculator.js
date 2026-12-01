@@ -123,13 +123,31 @@
     error.setAttribute("role", "alert");
     error.hidden = true;
     form.appendChild(error);
+    const status = document.createElement("p");
+    status.setAttribute("role", "status");
+    status.className = "small";
+    form.appendChild(status);
+    function invalidate(message){
+      root.querySelector(".results")?.classList.remove("is-visible");
+      status.textContent = message;
+    }
+    form.addEventListener("input", () => {
+      error.hidden = true;
+      error.textContent = "";
+      invalidate("Inputs changed. Calculate again to update your estimate.");
+    });
+    form.addEventListener("invalid", () => {
+      invalidate("Check the highlighted input and calculate again.");
+    }, true);
     function update(scroll){
       try{
         const result = calculate(kind, readValues(form, kind));
         error.hidden = true;
         error.textContent = "";
         render(root, result, kind, scroll);
+        status.textContent = "Estimate updated.";
       }catch(problem){
+        invalidate("");
         error.textContent = problem.message;
         error.hidden = false;
       }
