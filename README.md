@@ -23,7 +23,7 @@ Download or clone the repository, then run the following command from the projec
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/` in your browser. You can also open `index.html` directly, although a local HTTP server more closely resembles static hosting.
+Open `http://localhost:8000/` in your browser. Use HTTP rather than opening the files directly; JavaScript modules in the newer tools need an HTTP origin.
 
 ## How the estimates work
 
@@ -52,7 +52,7 @@ Weekly-use models use 52 weeks per year; daily-use models use 365 days. Monthly 
 
 ## Assumptions and limitations
 
-Results are estimates based on user inputs, not measured consumption. Actual usage varies with appliance settings, operating cycles and charging losses. Standing charges and other bill components are not included in the energy calculation.
+Results are estimates based on user inputs, not measured consumption. Actual usage varies with appliance settings, operating cycles and charging losses. Individual appliance calculators exclude standing charges; the household planner, bill estimator and tariff comparison support standing charges explicitly. Other bill adjustments remain excluded.
 
 Default tariff values are dated assumptions rather than a live tariff feed. Enter the unit rate from your own electricity bill and review defaults when maintaining the site.
 
@@ -66,3 +66,7 @@ Default tariff values are dated assumptions rather than a live tariff feed. Ente
 ## Learning focus
 
 Translating practical calculations into browser interfaces, sharing logic across multiple pages and explaining assumptions clearly to users. Further improvements include automated calculation tests and broader accessibility checks.
+
+## Release checks
+
+Run `node --test tests/*.test.mjs` and `node scripts/build-static.mjs`. The public release package is `dist/` and excludes the test suite and repository documentation. The PR workflow tests the package on a loopback HTTP server. See `docs/release-checklist.md` for production cutover, consent and re-review gates.

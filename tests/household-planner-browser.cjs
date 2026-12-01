@@ -87,18 +87,46 @@ const base = 'http://127.0.0.1:8765';
   await page.setViewportSize({width:390,height:844});
   const xml=fs.readFileSync('sitemap.xml','utf8');
   const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+  const titles=new Set(), pageIds=new Map(), linked=[];
   for(const path of urls){
    const response=await page.goto(base+path);
    assert.equal(response.status(),200,path);
    assert.equal(await page.locator('h1').count(),1,path);
+   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://www.ukenergycalc.co.uk'+path,path+' canonical');
+   const title=await page.title();assert.ok(title.trim()&&!titles.has(title),'Empty or duplicate title '+path);titles.add(title);
+   const data=await page.evaluate(()=>({ids:[...document.querySelectorAll('[id]')].map(e=>e.id),links:[...document.querySelectorAll('a[href],link[href],script[src],img[src]')].map(e=>({value:e.getAttribute('href')||e.getAttribute('src'),tag:e.tagName,rel:e.getAttribute('rel')}))}));
+   pageIds.set(path,new Set(data.ids));
+   for(const item of data.links)linked.push({path,...item});
    if(path.startsWith('/calculators/')){
     const output=page.locator('[data-out="perYear"]').first();
     await output.waitFor({state:'visible'});
     assert.match(await output.textContent(),/^£\d/,path);
     await page.locator('[data-calculator] button[type="submit"]').first().click();
     assert.match(await output.textContent(),/^£\d/,path);
+    const rate=page.locator('[data-calculator] input[name="rate"]').first();
+    await rate.fill("30");
+    assert.equal(await output.isHidden(),true,path+" stale result");
+    await page.locator('[data-calculator] button[type="submit"]').first().click();
+    assert.equal(await output.isVisible(),true,path+" recalculation");
    }
   }
+  const assets=new Set();
+  for(const {path,value,tag,rel} of linked){
+   if(!value||/^(mailto:|tel:|data:|javascript:)/i.test(value)||rel==='canonical')continue;
+   const dest=new URL(value,base+path);
+   if(dest.origin!==base&&dest.hostname!=='www.ukenergycalc.co.uk'&&dest.hostname!=='ukenergycalc.co.uk')continue;
+   const pathname=dest.pathname;
+   if(tag==='A'&&pathname.endsWith('/')){
+    assert.ok(pageIds.has(pathname),'Unlisted internal page '+path+' → '+pathname);
+    if(dest.hash)assert.ok(pageIds.get(pathname).has(decodeURIComponent(dest.hash.slice(1))),'Broken anchor '+path+' → '+dest.hash);
+   }else{
+    assets.add(pathname);
+   }
+  }
+  for(const p of assets){const res=await context.request.get(base+p);assert.equal(res.status(),200,'Missing local asset '+p);}
+  for(const p of ['/robots.txt','/ads.txt','/sitemap.xml','/404.html'])assert.equal((await context.request.get(base+p)).status(),200,p);
+  assert.equal((await context.request.get(base+'/tests/household-energy.test.mjs')).status(),404,'Test files must not be public');
+  console.log('Canonical URLs, unique titles, internal links, anchors and '+assets.size+' local assets checked on release package.');
   await context.close();
   assert.deepEqual(errors,[]);
   console.log('All '+urls.length+' sitemap routes and existing calculator smoke checks passed.');

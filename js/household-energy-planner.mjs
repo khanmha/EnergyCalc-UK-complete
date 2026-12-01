@@ -41,6 +41,7 @@ form.addEventListener('input',()=>clearResult());
 form.addEventListener('submit',event=>{
   event.preventDefault();clearResult('');
   try{
+    if([...form.querySelectorAll('input[type=number]')].some(input=>input.validity.badInput))throw Error('Enter valid numbers in the numeric fields.');
     if(rate.value.trim()==='')throw Error('Enter your electricity unit rate.');
     const data=estimate([...rows.children].map(rowValues),Number(rate.value),standing.value.trim()===''?null:Number(standing.value));show(data);
   }catch(e){error.textContent=e.message;error.hidden=false;}

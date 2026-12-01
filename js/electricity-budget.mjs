@@ -8,6 +8,7 @@ function set(k,v){result.querySelector('[data-out="'+k+'"]').textContent=v;}
 form.addEventListener('input',clear);
 form.addEventListener('submit',e=>{e.preventDefault();clear();status.textContent='';
 try{
+if([...form.querySelectorAll('input[type=number]')].some(input=>input.validity.badInput))throw Error('Enter valid numbers in the numeric fields.');
 const v=Object.fromEntries([...form.querySelectorAll('input')].map(el=>[el.name,el.value.trim()===''?(el.name==='offRate'?null:NaN):Number(el.value)]));
 if(kind==='bill'){
 const r=bill(v);for(const k of ['total','energy','dayCost','offCost','fixed','daily'])set(k,money.format(r[k]));
